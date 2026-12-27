@@ -1,7 +1,7 @@
-import os
+from pathlib import Path
 
-TEXT = "Noel Coward: terrified of heights, allergic to tinsel, but he brought a ladder, a thermos, and refuses to let Christmas die on his watch."
+LINE = "Noel Coward: terrified of heights, allergic to tinsel, but he brought a ladder, a thermos, and refuses to let Christmas die on his watch."
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(TEXT.strip())
+out_dir = Path("/output")
+out_dir.mkdir(parents=True, exist_ok=True)
+(out_dir / "entry.txt").write_text(LINE.strip(), encoding="utf-8")
